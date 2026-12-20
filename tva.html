@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculateur de TVA — Outils Gratuits</title>
+<meta name="description" content="Calculez gratuitement la TVA en France : convertissez un prix hors taxes (HT) en toutes taxes comprises (TTC) et inversement, aux taux de 20 %, 10 %, 5,5 % et 2,1 %.">
+<meta property="og:title" content="Calculateur de TVA — Outils Gratuits">
+<meta property="og:description" content="Calculez gratuitement la TVA en France : convertissez un prix hors taxes (HT) en toutes taxes comprises (TTC) et inversement, aux taux de 20 %, 10 %, 5,5 % et 2,1 %.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blouchabdulrehman1-bit.github.io/tva.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Outils Gratuits">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2a43'/%3E%3Ctext x='32' y='44' font-size='36' font-family='Arial,sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3EO%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://blouchabdulrehman1-bit.github.io/tva.html">
+<link rel="alternate" hreflang="fr" href="https://blouchabdulrehman1-bit.github.io/tva.html">
+</head>
+<body>
+<header><div class="header-inner">
+<a class="logo" href="index.html">Outils <span>Gratuits</span></a>
+<span class="tagline">Des outils gratuits en ligne, rapides et sans inscription</span>
+<nav><a href="index.html">Accueil</a><a href="tva.html">TVA</a><a href="pret.html">Prêt</a><a href="pourcentage.html">Pourcentage</a></nav>
+</div></header>
+<main>
+<a class="back" href="index.html">← Tous les outils</a>
+<div class="tool">
+<h1>Calculateur de TVA</h1>
+<p class="intro">Calculez la TVA en France : passez d'un prix hors taxes (HT) à un prix toutes taxes comprises (TTC), ou retrouvez le prix HT à partir du prix TTC, aux taux français de 20 %, 10 %, 5,5 % et 2,1 %.</p>
+<label for="montant">Montant (€)</label>
+<input type="number" id="montant" min="0" step="0.01" placeholder="Ex : 100">
+<label for="taux">Taux de TVA</label>
+<select id="taux">
+<option value="20" selected>20 % — taux normal</option>
+<option value="10">10 % — taux intermédiaire</option>
+<option value="5.5">5,5 % — taux réduit</option>
+<option value="2.1">2,1 % — taux super réduit</option>
+</select>
+<label for="sens">Calcul à partir de</label>
+<select id="sens">
+<option value="ht" selected>Prix hors taxes (HT)</option>
+<option value="ttc">Prix toutes taxes comprises (TTC)</option>
+</select>
+<div style="margin-top:1rem"><button type="button" onclick="calculerTva()">Calculer</button></div>
+<div class="result" id="resultat">
+<h2>Résultat</h2>
+<p class="big" id="tva-valeur"></p>
+<p id="tva-texte"></p>
+<p id="tva-detail" class="muted"></p>
+</div>
+<p id="erreur" style="color:#b91c1c;margin-top:.8rem"></p>
+</div>
+<script>
+function fmt(n) {
+  return n.toLocaleString("fr-FR", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " €";
+}
+function calculerTva() {
+  var montant = parseFloat(document.getElementById("montant").value);
+  var taux = parseFloat(document.getElementById("taux").value);
+  var sens = document.getElementById("sens").value;
+  var err = document.getElementById("erreur");
+  var res = document.getElementById("resultat");
+  err.textContent = ""; res.classList.remove("show");
+  if (!montant || montant <= 0) {
+    err.textContent = "Veuillez entrer un montant valide supérieur à 0.";
+    return;
+  }
+  var ht, ttc, tva;
+  if (sens === "ht") {
+    ht = montant;
+    tva = ht * taux / 100;
+    ttc = ht + tva;
+  } else {
+    ttc = montant;
+    ht = ttc / (1 + taux / 100);
+    tva = ttc - ht;
+  }
+  document.getElementById("tva-valeur").textContent = "TTC : " + fmt(ttc);
+  document.getElementById("tva-texte").textContent = "Montant de la TVA (" + taux.toLocaleString("fr-FR") + " %) : " + fmt(tva) + ".";
+  document.getElementById("tva-detail").textContent = "Prix hors taxes : " + fmt(ht) + " — Prix TTC : " + fmt(ttc) + ".";
+  res.classList.add("show");
+}
+</script>
+
+<section class="guide">
+<h2>Comment utiliser cet outil ?</h2>
+<ol>
+<li>Entrez le montant en euros, hors taxes ou toutes taxes comprises.</li>
+<li>Choisissez le taux de TVA : 20 %, 10 %, 5,5 % ou 2,1 %.</li>
+<li>Indiquez si le montant donné est un prix HT ou un prix TTC.</li>
+<li>Cliquez sur « Calculer » pour obtenir le montant de la TVA, le prix HT et le prix TTC.</li>
+</ol>
+<h2>Questions fréquentes</h2>
+<details><summary>Comment calculer la TVA à partir d'un prix HT ?</summary><p>Multipliez le prix HT par le taux : TVA = prix HT × taux / 100. Le prix TTC est ensuite égal au prix HT plus la TVA. Par exemple, pour 100 € HT à 20 % : TVA = 20 € et prix TTC = 120 €.</p></details>
+<details><summary>Comment retrouver le prix HT à partir du prix TTC ?</summary><p>Divisez le prix TTC par (1 + taux / 100). Par exemple, pour 120 € TTC à 20 % : prix HT = 120 / 1,20 = 100 €, et la TVA est de 20 €.</p></details>
+<details><summary>Quels sont les taux de TVA en France ?</summary><p>Le taux normal est de 20 % pour la plupart des biens et services. Le taux intermédiaire de 10 % concerne notamment la restauration et les transports. Le taux réduit de 5,5 % s'applique aux produits alimentaires et à l'énergie, et le taux super réduit de 2,1 % aux médicaments remboursables et à la presse.</p></details>
+</section>
+</main>
+<!-- Remplacer par le code Google AdSense une fois approuvé -->
+<div class="ad-slot">Espace publicitaire</div>
+<footer><p>Outils Gratuits — Des outils gratuits en ligne, rapides et sans inscription.</p><p><a href="confidentialite.html">Politique de confidentialité</a> · <a href="apropos.html">À propos</a> · <a href="contact.html">Contact</a></p>
+<p>Dernière mise à jour : 20 décembre 2026</p></footer>
+</body>
+</html>

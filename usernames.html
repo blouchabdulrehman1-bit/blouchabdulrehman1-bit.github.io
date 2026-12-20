@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Générateur de noms d'utilisateur — Outils Gratuits</title>
+<meta name="description" content="Générez 10 noms d'utilisateur originaux gratuitement à partir d'un mot ou d'un prénom, dans un style cool, pro ou gaming, avec ou sans chiffres.">
+<meta property="og:title" content="Générateur de noms d'utilisateur — Outils Gratuits">
+<meta property="og:description" content="Générez 10 noms d'utilisateur originaux gratuitement à partir d'un mot ou d'un prénom, dans un style cool, pro ou gaming, avec ou sans chiffres.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blouchabdulrehman1-bit.github.io/usernames.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Outils Gratuits">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2a43'/%3E%3Ctext x='32' y='44' font-size='36' font-family='Arial,sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3EO%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://blouchabdulrehman1-bit.github.io/usernames.html">
+<link rel="alternate" hreflang="fr" href="https://blouchabdulrehman1-bit.github.io/usernames.html">
+</head>
+<body>
+<header><div class="header-inner">
+<a class="logo" href="index.html">Outils <span>Gratuits</span></a>
+<span class="tagline">Des outils gratuits en ligne, rapides et sans inscription</span>
+<nav><a href="index.html">Accueil</a><a href="usernames.html">Nom d'utilisateur</a><a href="calories.html">Calories</a><a href="password.html">Mot de passe</a></nav>
+</div></header>
+<main>
+<a class="back" href="index.html">← Tous les outils</a>
+<div class="tool">
+<h1>Générateur de noms d'utilisateur</h1>
+<p class="intro">Créez 10 noms d'utilisateur originaux à partir d'un mot, d'un prénom ou d'un pseudo, dans le style de votre choix.</p>
+<label for="base">Mot de base (prénom, pseudo, mot préféré)</label>
+<input type="text" id="base" maxlength="20" placeholder="Ex : alex, lune, dragon">
+<label for="style">Style</label>
+<select id="style">
+<option value="cool">Cool</option>
+<option value="pro">Pro</option>
+<option value="gaming">Gaming</option>
+</select>
+<label for="longueur">Longueur maximale (caractères)</label>
+<input type="number" id="longueur" min="6" max="20" value="15">
+<label class="check"><input type="checkbox" id="chiffres" checked> Ajouter des chiffres</label>
+<div style="margin-top:1rem"><button type="button" onclick="genererNoms()">Générer</button></div>
+<div class="result" id="resultat">
+<h2>Vos 10 noms d'utilisateur</h2>
+<div id="liste-noms"></div>
+<div style="margin-top:1rem"><button type="button" class="btn-secondary" onclick="copierTout()">Tout copier</button></div>
+</div>
+<p id="erreur" style="color:#b91c1c;margin-top:.8rem"></p>
+<p class="muted" style="margin-top:1rem">Vérifiez toujours que le nom choisi est disponible sur le site ou le réseau où vous voulez l'utiliser.</p>
+</div>
+<script>
+var PREFIXES = {
+  cool: ["le", "la", "super", "petit", "grand", "vrai", "joli", "bel"],
+  pro: ["mr", "mme", "officiel", "pro", "expert", "studio"],
+  gaming: ["x", "xx", "dark", "shadow", "king", "queen", "mega", "ultra"]
+};
+var SUFFIXES = {
+  cool: ["cool", "star", "love", "fun", "life", "officiel", "fr", "2026"],
+  pro: ["pro", "officiel", "fr", "studio", "lab", "media"],
+  gaming: ["gamer", "gg", "yt", "tv", "plays", "x", "fr", "op"]
+};
+function nettoyer(mot) {
+  return mot.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+}
+function melanger(tab) {
+  var t = tab.slice();
+  for (var i = t.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = t[i]; t[i] = t[j]; t[j] = tmp;
+  }
+  return t;
+}
+function genererNoms() {
+  var base = nettoyer(document.getElementById("base").value.trim());
+  var style = document.getElementById("style").value;
+  var longueur = parseInt(document.getElementById("longueur").value, 10) || 15;
+  var avecChiffres = document.getElementById("chiffres").checked;
+  var err = document.getElementById("erreur");
+  var res = document.getElementById("resultat");
+  err.textContent = ""; res.classList.remove("show");
+  if (!base) { err.textContent = "Veuillez entrer un mot de base."; return; }
+  if (longueur < 6) longueur = 6;
+  if (longueur > 20) longueur = 20;
+  var pre = melanger(PREFIXES[style]);
+  var suf = melanger(SUFFIXES[style]);
+  var noms = [];
+  var essais = 0;
+  while (noms.length < 10 && essais < 200) {
+    essais++;
+    var nom;
+    var cas = Math.floor(Math.random() * 4);
+    if (cas === 0) nom = pre[essais % pre.length] + base;
+    else if (cas === 1) nom = base + suf[essais % suf.length];
+    else if (cas === 2) nom = pre[essais % pre.length] + base + suf[(essais + 1) % suf.length];
+    else nom = base + "." + suf[essais % suf.length];
+    if (avecChiffres && Math.random() < 0.6) {
+      nom += String(Math.floor(Math.random() * 99) + 1);
+    }
+    if (nom.length > longueur) nom = nom.slice(0, longueur);
+    if (nom.length >= 3 && noms.indexOf(nom) === -1) noms.push(nom);
+  }
+  var liste = document.getElementById("liste-noms");
+  liste.innerHTML = "";
+  noms.forEach(function(n) {
+    var ligne = document.createElement("div");
+    ligne.className = "row";
+    ligne.style.margin = ".4rem 0";
+    var span = document.createElement("span");
+    span.textContent = n;
+    span.style.fontWeight = "700";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn-secondary";
+    btn.textContent = "Copier";
+    btn.style.flex = "0 0 auto";
+    btn.onclick = function() { copierTexte(n, btn); };
+    ligne.appendChild(span);
+    ligne.appendChild(btn);
+    liste.appendChild(ligne);
+  });
+  res.classList.add("show");
+}
+function copierTexte(texte, btn) {
+  function ok() { if (btn) { btn.textContent = "Copié !"; setTimeout(function(){ btn.textContent = "Copier"; }, 1500); } }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(texte).then(ok, function(){ copieSecours(texte); ok(); });
+  } else { copieSecours(texte); ok(); }
+}
+function copieSecours(texte) {
+  var ta = document.createElement("textarea");
+  ta.value = texte; document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(ta);
+}
+function copierTout() {
+  var noms = [];
+  document.querySelectorAll("#liste-noms span").forEach(function(s){ noms.push(s.textContent); });
+  copierTexte(noms.join("\n"), null);
+}
+</script>
+
+<section class="guide">
+<h2>Comment utiliser cet outil ?</h2>
+<ol>
+<li>Entrez un mot de base : votre prénom, un pseudo ou un mot que vous aimez.</li>
+<li>Choisissez un style : cool, pro ou gaming.</li>
+<li>Réglez la longueur maximale et cochez « Ajouter des chiffres » si vous le souhaitez.</li>
+<li>Cliquez sur « Générer », puis copiez le nom qui vous plaît avec son bouton « Copier ».</li>
+</ol>
+<h2>Questions fréquentes</h2>
+<details><summary>Le nom généré est-il toujours disponible ?</summary><p>Non. L'outil crée des idées de noms, mais il ne vérifie pas leur disponibilité. Vérifiez toujours sur le site ou le réseau social où vous voulez l'utiliser avant de le choisir.</p></details>
+<details><summary>Quel style choisir pour un compte professionnel ?</summary><p>Le style « pro » est le plus adapté : il utilise des ajouts sobres comme « officiel », « pro » ou « studio ». Évitez les chiffres et les surnoms de jeu pour un compte professionnel.</p></details>
+<details><summary>Puis-je utiliser ces noms sur TikTok, Instagram ou YouTube ?</summary><p>Oui, les noms générés sont des idées libres, sans caractères spéciaux. Chaque plateforme a ses propres règles de longueur et de caractères : si un nom est refusé, essayez une autre proposition de la liste.</p></details>
+</section>
+</main>
+<!-- Remplacer par le code Google AdSense une fois approuvé -->
+<div class="ad-slot">Espace publicitaire</div>
+<footer><p>Outils Gratuits — Des outils gratuits en ligne, rapides et sans inscription.</p><p><a href="confidentialite.html">Politique de confidentialité</a> · <a href="apropos.html">À propos</a> · <a href="contact.html">Contact</a></p>
+<p>Dernière mise à jour : 19 décembre 2026</p></footer>
+</body>
+</html>

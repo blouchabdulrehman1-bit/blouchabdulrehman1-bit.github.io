@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculateur de prêt — Outils Gratuits</title>
+<meta name="description" content="Calculez gratuitement votre mensualité de prêt, le coût total du crédit et les intérêts à payer, à partir du montant emprunté, du taux d'intérêt et de la durée.">
+<meta property="og:title" content="Calculateur de prêt — Outils Gratuits">
+<meta property="og:description" content="Calculez gratuitement votre mensualité de prêt, le coût total du crédit et les intérêts à payer, à partir du montant emprunté, du taux d'intérêt et de la durée.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blouchabdulrehman1-bit.github.io/pret.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Outils Gratuits">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2a43'/%3E%3Ctext x='32' y='44' font-size='36' font-family='Arial,sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3EO%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://blouchabdulrehman1-bit.github.io/pret.html">
+<link rel="alternate" hreflang="fr" href="https://blouchabdulrehman1-bit.github.io/pret.html">
+</head>
+<body>
+<header><div class="header-inner">
+<a class="logo" href="index.html">Outils <span>Gratuits</span></a>
+<span class="tagline">Des outils gratuits en ligne, rapides et sans inscription</span>
+<nav><a href="index.html">Accueil</a><a href="pret.html">Prêt</a><a href="tva.html">TVA</a><a href="pourcentage.html">Pourcentage</a></nav>
+</div></header>
+<main>
+<a class="back" href="index.html">← Tous les outils</a>
+<div class="tool">
+<h1>Calculateur de prêt</h1>
+<p class="intro">Calculez votre mensualité de prêt, le montant total à rembourser et le coût des intérêts, à partir du montant emprunté, du taux d'intérêt annuel et de la durée du crédit.</p>
+<label for="montant">Montant emprunté (€)</label>
+<input type="number" id="montant" min="1" step="0.01" placeholder="Ex : 10000">
+<label for="taux">Taux d'intérêt annuel (%)</label>
+<input type="number" id="taux" min="0" max="30" step="0.01" placeholder="Ex : 5">
+<label for="duree">Durée (en mois)</label>
+<input type="number" id="duree" min="1" max="600" placeholder="Ex : 24">
+<div style="margin-top:1rem"><button type="button" onclick="calculerPret()">Calculer</button></div>
+<div class="result" id="resultat">
+<h2>Votre mensualité</h2>
+<p class="big" id="pret-valeur"></p>
+<p id="pret-texte"></p>
+<p id="pret-detail" class="muted"></p>
+</div>
+<p id="erreur" style="color:#b91c1c;margin-top:.8rem"></p>
+<p class="muted" style="margin-top:1rem">Ce résultat est une estimation à titre informatif. Il ne remplace pas une offre de prêt d'une banque ou d'un organisme de crédit.</p>
+</div>
+<script>
+function fmt(n) {
+  return n.toLocaleString("fr-FR", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " €";
+}
+function calculerPret() {
+  var montant = parseFloat(document.getElementById("montant").value);
+  var tauxAnnuel = parseFloat(document.getElementById("taux").value);
+  var duree = parseFloat(document.getElementById("duree").value);
+  var err = document.getElementById("erreur");
+  var res = document.getElementById("resultat");
+  err.textContent = ""; res.classList.remove("show");
+  if (!montant || montant <= 0 || isNaN(tauxAnnuel) || tauxAnnuel < 0 || !duree || duree <= 0) {
+    err.textContent = "Veuillez entrer un montant, un taux et une durée valides.";
+    return;
+  }
+  var r = tauxAnnuel / 100 / 12;
+  var mensualite;
+  if (r === 0) {
+    mensualite = montant / duree;
+  } else {
+    mensualite = montant * r / (1 - Math.pow(1 + r, -duree));
+  }
+  var total = mensualite * duree;
+  var interets = total - montant;
+  document.getElementById("pret-valeur").textContent = fmt(mensualite) + " / mois";
+  document.getElementById("pret-texte").textContent = "Sur " + duree + " mois, vous rembourserez un total de " + fmt(total) + ".";
+  document.getElementById("pret-detail").textContent = "Montant emprunté : " + fmt(montant) + " — Intérêts à payer : " + fmt(interets) + ".";
+  res.classList.add("show");
+}
+</script>
+
+<section class="guide">
+<h2>Comment utiliser cet outil ?</h2>
+<ol>
+<li>Entrez le montant que vous souhaitez emprunter, en euros.</li>
+<li>Indiquez le taux d'intérêt annuel du prêt, en pourcentage.</li>
+<li>Entrez la durée du remboursement en mois.</li>
+<li>Cliquez sur « Calculer » pour obtenir votre mensualité, le total à rembourser et le montant des intérêts.</li>
+</ol>
+<h2>Questions fréquentes</h2>
+<details><summary>Comment est calculée la mensualité d'un prêt ?</summary><p>La mensualité se calcule avec la formule : mensualité = montant × taux mensuel / (1 − (1 + taux mensuel)^−durée), où le taux mensuel est le taux annuel divisé par 12. Par exemple, pour 10 000 € empruntés à 5 % sur 24 mois, la mensualité est d'environ 438,71 €.</p></details>
+<details><summary>Que comprend le coût total d'un crédit ?</summary><p>Le coût total est la somme de toutes les mensualités. La différence entre ce total et le montant emprunté correspond aux intérêts payés. Les frais de dossier et l'assurance emprunteur, s'il y en a, ne sont pas inclus dans ce calcul.</p></details>
+<details><summary>Un taux de 0 % est-il possible ?</summary><p>Oui : si le taux est de 0 %, la mensualité est simplement le montant emprunté divisé par le nombre de mois. C'est le cas de certains prêts à taux zéro, comme le PTZ pour l'achat d'un logement.</p></details>
+</section>
+</main>
+<!-- Remplacer par le code Google AdSense une fois approuvé -->
+<div class="ad-slot">Espace publicitaire</div>
+<footer><p>Outils Gratuits — Des outils gratuits en ligne, rapides et sans inscription.</p><p><a href="confidentialite.html">Politique de confidentialité</a> · <a href="apropos.html">À propos</a> · <a href="contact.html">Contact</a></p>
+<p>Dernière mise à jour : 20 décembre 2026</p></footer>
+</body>
+</html>
